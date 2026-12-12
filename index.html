@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src https://*.supabase.co wss://*.supabase.co; style-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cüzdanım</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="uygulama">
+
+    <header class="ust-bar">
+      <div class="marka">
+        <span class="logo" aria-hidden="true">₺</span>
+        <div>
+          <strong>Cüzdanım</strong>
+          <small>Kişisel harcama takibi</small>
+        </div>
+      </div>
+
+      <div class="ay-secici">
+        <button id="onceki-ay" type="button" aria-label="Önceki ay">‹</button>
+        <span id="ay-etiketi">Ay</span>
+        <button id="sonraki-ay" type="button" aria-label="Sonraki ay">›</button>
+      </div>
+    </header>
+
+    <p id="hata" class="hata" role="alert" hidden></p>
+
+    <section class="ozet">
+      <article class="kart ozet-kart bakiye-kart">
+        <span class="etiket">Bakiye</span>
+        <strong id="bakiye">₺0,00</strong>
+        <span id="bakiye-not" class="alt-not">Bu ay</span>
+      </article>
+      <article class="kart ozet-kart">
+        <span class="etiket"><i class="nokta gelir"></i>Gelir</span>
+        <strong id="gelir" class="tutar-gelir">₺0,00</strong>
+        <span id="gelir-not" class="alt-not">0 işlem</span>
+      </article>
+      <article class="kart ozet-kart">
+        <span class="etiket"><i class="nokta gider"></i>Gider</span>
+        <strong id="gider" class="tutar-gider">₺0,00</strong>
+        <span id="gider-not" class="alt-not">0 işlem</span>
+      </article>
+    </section>
+
+    <main class="izgara">
+      <section class="kart liste-kart">
+        <div class="kart-baslik">
+          <h2>İşlemler</h2>
+          <span id="islem-sayisi" class="rozet">0</span>
+        </div>
+        <div id="islem-listesi" class="islem-listesi"></div>
+        <div id="bos-durum" class="bos-durum" hidden>
+          <span class="bos-simge" aria-hidden="true">🧾</span>
+          <p><strong>Bu ay henüz işlem yok</strong></p>
+          <p>Sağdaki formdan ilk gelirini ya da giderini ekle.</p>
+        </div>
+      </section>
+
+      <aside class="yan-sutun">
+        <section class="kart">
+          <h2>Yeni işlem</h2>
+          <form id="islem-formu" class="form" novalidate>
+            <div class="segment" role="radiogroup" aria-label="İşlem türü">
+              <button type="button" data-tur="gider" class="secili" role="radio" aria-checked="true">Gider</button>
+              <button type="button" data-tur="gelir" role="radio" aria-checked="false">Gelir</button>
+            </div>
+
+            <label class="tutar-alani">
+              <span aria-hidden="true">₺</span>
+              <input id="tutar" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-label="Tutar">
+            </label>
+
+            <input id="aciklama" type="text" placeholder="Açıklama (ör. Market alışverişi)" maxlength="60" autocomplete="off" aria-label="Açıklama">
+
+            <div>
+              <span class="alan-etiketi">Kategori</span>
+              <div id="kategoriler" class="cipler"></div>
+            </div>
+
+            <label>
+              <span class="alan-etiketi">Tarih</span>
+              <input id="tarih" type="date">
+            </label>
+
+            <button type="submit" class="ana-dugme">Ekle</button>
+          </form>
+        </section>
+
+        <section class="kart">
+          <h2>Harcama dağılımı</h2>
+          <div id="dagilim" class="dagilim"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
